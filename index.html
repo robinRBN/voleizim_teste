@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="VÔLEIZIM — Seu jogo. Sua galera.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>VÔLEIZIM</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Vôlezim início">
+      <span class="brand-mark">V</span>
+      <span><strong>VÔLEIZIM</strong><small>SEU JOGO. SUA GALERA.</small></span>
+    </a>
+    <span class="offline"><i></i> MODO LOCAL</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">GESTÃO DO SEU RACHÃO</div>
+      <h1>Hoje é dia de<br><em>fazer história.</em></h1>
+      <p>Organize a galera, monte equipes equilibradas e deixe o jogo fluir.</p>
+      <button class="primary" id="newSessionBtn">＋ NOVO RACHÃO</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Resumo">
+      <article class="stat-card"><span>ATLETAS</span><strong id="athleteCount">0</strong><small>cadastrados</small></article>
+      <article class="stat-card"><span>RACHÕES</span><strong id="sessionCount">0</strong><small>registrados</small></article>
+      <article class="stat-card"><span>PARTIDAS</span><strong id="matchCount">0</strong><small>no histórico</small></article>
+    </section>
+
+    <section class="section-head">
+      <div><div class="eyebrow">SEU ELENCO</div><h2>Atletas</h2></div>
+      <button class="outline" id="addAthleteBtn">＋ ADICIONAR</button>
+    </section>
+    <div class="toolbar"><input id="athleteSearch" type="search" placeholder="Buscar atleta..." aria-label="Buscar atleta"><select id="athleteFilter" aria-label="Filtrar por sexo"><option value="todos">Todos</option><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+    <section id="athletePreview" class="athlete-preview">
+      <div class="empty-state"><span>🏐</span><strong>Sua galera começa aqui</strong><p>Cadastre os atletas para montar os primeiros times.</p></div>
+    </section>
+
+    <section class="section-head history-head">
+      <div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Últimos rachões</h2></div>
+    </section>
+    <section id="sessionPreview" class="session-preview">
+      <p class="muted">Nenhum rachão registrado ainda.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="inicio"><span>⌂</span>Início</button>
+    <button class="nav-item" data-tab="atletas"><span>♟</span>Atletas</button>
+    <button class="nav-item" data-tab="rachao"><span>🏐</span>Rachão</button>
+    <button class="nav-item" data-tab="ranking"><span>★</span>Ranking</button>
+  </nav>
+
+  <dialog id="athleteDialog">
+    <form id="athleteForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">NOVO CADASTRO</div><h2>Adicionar atleta</h2></div><button type="button" class="close" data-close="athleteDialog">×</button></div>
+      <label>Nome do atleta<input name="name" maxlength="40" placeholder="Ex.: Robin" required></label>
+      <div class="form-row">
+        <label>Sexo<select name="sex" required><option value="M">Masculino</option><option value="F">Feminino</option></select></label>
+        <label>Posição<select name="position" required><option value="levantador">Levantador/Rede</option><option value="ponta">Ponta/Ataque</option><option value="fundo">Fundo-Meio/Recepção</option><option value="flex">Qualquer posição</option></select></label>
+      </div>
+      <label>Nível técnico <span class="hint">(1 a 5 estrelas)</span><select name="level"><option value="1">1 — Iniciante</option><option value="2">2 — Básico</option><option value="3" selected>3 — Intermediário</option><option value="4">4 — Avançado</option><option value="5">5 — Excelente</option></select></label>
+      <input type="hidden" name="id"><button class="primary full" type="submit" id="saveAthleteBtn">SALVAR ATLETA</button>
+    </form>
+  </dialog>
+
+  <dialog id="sessionDialog">
+    <form id="sessionForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">VAMOS JOGAR</div><h2>Novo rachão</h2></div><button type="button" class="close" data-close="sessionDialog">×</button></div>
+      <label>Nome ou identificação<input name="name" placeholder="Ex.: Rachão de sábado"></label>
+      <div class="form-row">
+        <label>Formato<select name="format"><option value="2x2">2x2</option><option value="3x3" selected>3x3</option><option value="4x4">4x4</option></select></label>
+        <label>Quantidade de equipes<select name="teamCount"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+      </div>
+      <label>Pontos por set<input name="target" type="number" min="5" max="50" value="21" required></label>
+      <div class="participant-head"><strong>Participantes</strong><span id="selectedCount">0 selecionados</span></div>
+      <div class="participant-tools"><button type="button" class="outline" id="selectAllAthletes">SELECIONAR TODOS</button><button type="button" class="outline" id="clearAthletes">LIMPAR</button></div>
+      <div id="participantList" class="participant-list"><p class="hint">Cadastre atletas antes de criar um rachão.</p></div>
+      <div id="sessionCapacity" class="capacity-note" aria-live="polite">Selecione os participantes para conferir as vagas.</div>
+      <p class="hint">A seleção e a configuração serão processadas neste aparelho. Confira a prévia das equipes antes de confirmar o rachão.</p>
+      <button class="primary full" type="submit">SALVAR CONFIGURAÇÃO</button>
+    </form>
+  </dialog>
+
+
+  <dialog id="drawDialog" class="draw-dialog">
+    <div class="dialog-head">
+      <div><div class="eyebrow">SORTEIO INTELIGENTE</div><h2>Prévia das equipes</h2></div>
+      <button type="button" class="close" data-close="drawDialog" aria-label="Fechar">×</button>
+    </div>
+    <p class="draw-intro">Confira o equilíbrio, refaça o sorteio ou troque atletas antes de confirmar. O índice é estimativo e compara as equipes nesta distribuição; não é uma garantia de resultado em quadra.</p>
+    <div id="drawSummary" class="draw-summary" aria-live="polite"></div>
+    <div id="drawWarnings" class="draw-warnings" aria-live="polite"></div>
+    <div id="drawTeams" class="draw-teams"></div>
+    <section class="swap-panel">
+      <h3>TROCA MANUAL</h3>
+      <p>Escolha um atleta de cada equipe para trocar entre si.</p>
+      <div class="form-row">
+        <label>Equipe A<select id="swapTeamA"></select></label>
+        <label>Atleta<select id="swapAthleteA"></select></label>
+      </div>
+      <div class="form-row">
+        <label>Equipe B<select id="swapTeamB"></select></label>
+        <label>Atleta<select id="swapAthleteB"></select></label>
+      </div>
+      <button type="button" class="outline full" id="swapPlayersBtn">TROCAR ATLETAS</button>
+      <div id="swapFeedback" class="swap-feedback" aria-live="polite">As métricas serão recalculadas após cada troca.</div>
+    </section>
+    <div class="draw-actions">
+      <button type="button" class="outline" id="rerollBtn">↻ REFAZER SORTEIO</button>
+      <button type="button" class="primary" id="confirmTeamsBtn">CONFIRMAR EQUIPES</button>
+    </div>
+  </dialog>
+
+  <dialog id="sessionDetailDialog" class="draw-dialog session-detail-dialog">
+    <div class="dialog-head">
+      <div><div class="eyebrow">RACHÃO SALVO</div><h2 id="sessionDetailTitle">Detalhes do rachão</h2></div>
+      <button type="button" class="close" data-close="sessionDetailDialog" aria-label="Fechar">×</button>
+    </div>
+    <div id="sessionDetailSummary" class="draw-summary"></div>
+    <div id="sessionDetailWarnings" class="draw-warnings" aria-live="polite"></div>
+    <div id="sessionDetailTeams" class="draw-teams"></div>
+    <button type="button" class="primary full" id="openRotationBtn">INICIAR RODÍZIO</button>
+  </dialog>
+
+  <dialog id="matchDialog" class="draw-dialog match-dialog">
+    <div class="dialog-head">
+      <div><div class="eyebrow">RODÍZIO · REI DA QUADRA</div><h2 id="matchSessionName">Rachão</h2></div>
+      <button type="button" class="close" data-close="matchDialog" aria-label="Fechar">×</button>
+    </div>
+    <div class="match-meta"><strong id="matchNumber">PARTIDA 01</strong><span id="matchTarget">Até 21 pontos</span></div>
+    <div class="match-scoreboard">
+      <article class="match-team" id="matchTeamABox">
+        <div class="match-team-name" id="matchTeamAName">Equipe 1</div>
+        <div class="match-roster" id="matchTeamARoster"></div>
+        <strong class="match-score" id="matchScoreA">0</strong>
+        <button type="button" class="primary point-button" data-add-point="0">+ PONTO</button>
+      </article>
+      <article class="match-team" id="matchTeamBBox">
+        <div class="match-team-name" id="matchTeamBName">Equipe 2</div>
+        <div class="match-roster" id="matchTeamBRoster"></div>
+        <strong class="match-score" id="matchScoreB">0</strong>
+        <button type="button" class="primary point-button" data-add-point="1">+ PONTO</button>
+      </article>
+    </div>
+    <section id="matchResultCard" class="match-result-card" hidden aria-live="polite">
+      <div class="result-eyebrow">🏆 FIM DE PARTIDA</div>
+      <h3 id="matchResultWinner">Equipe 1 venceu!</h3>
+      <div class="result-final-score">Placar final: <strong id="matchResultScore">12 × 10</strong></div>
+      <div class="next-match-heading">PRÓXIMA PARTIDA</div>
+      <div class="next-match-teams">
+        <strong id="matchNextTeamA">Equipe 1</strong>
+        <span>×</span>
+        <strong id="matchNextTeamB">Equipe 3</strong>
+      </div>
+      <p id="matchNextNote" class="next-match-note"></p>
+      <div class="next-match-actions">
+        <button type="button" class="primary full" id="confirmNextMatchBtn">INICIAR PRÓXIMA PARTIDA</button>
+        <button type="button" class="outline full" id="laterNextMatchBtn">AGORA NÃO</button>
+      </div>
+    </section>
+    <div class="match-serve">🏐 Saque: <strong id="matchServe">Equipe 1</strong></div>
+    <div class="match-actions"><button type="button" class="outline full" id="undoPointBtn" disabled>↶ DESFAZER ÚLTIMO PONTO</button></div>
+    <div class="rotation-panels">
+      <section class="rotation-panel"><h3>FILA DE ESPERA</h3><div id="matchQueue"></div></section>
+      <section class="rotation-panel"><h3>DESCANSO OBRIGATÓRIO</h3><div id="matchResting"></div></section>
+    </div>
+    <p class="match-streaks" id="matchStreaks"></p>
+    <p class="match-rule-note" id="matchRuleNote"></p>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

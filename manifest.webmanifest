@@ -1,0 +1,11 @@
+{
+  "name": "VÔLEIZIM",
+  "short_name": "VÔLEIZIM",
+  "description": "Seu jogo. Sua galera.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "lang": "pt-BR",
+  "icons": []
+}

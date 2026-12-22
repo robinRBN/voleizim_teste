@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap');
+:root{--black:#111;--panel:#1b1b1b;--gold:#c28a42;--sand:#f4e8d5;--white:#fff;--muted:#aaa;--line:#343434}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--white);font-family:'DM Sans',Arial,sans-serif;padding-bottom:92px}
+.topbar{height:76px;padding:0 max(22px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;background:#111}
+.brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none}.brand-logo{width:48px;height:48px;object-fit:contain;display:block;filter:drop-shadow(0 2px 5px #0008)}.brand strong{display:block;letter-spacing:2px;font-size:16px}.brand small{display:block;color:var(--gold);font-size:8px;letter-spacing:1.5px;margin-top:3px}
+.offline{font-size:9px;letter-spacing:1px;color:#bcb6aa}.offline i{display:inline-block;width:7px;height:7px;background:#83b58b;border-radius:50%;margin-right:6px}
+main{max-width:1050px;margin:auto;padding:28px 22px}.hero{padding:38px 32px 34px;border:1px solid #3a3023;border-radius:17px;background:radial-gradient(ellipse at 85% 15%,#3b2b1a 0,transparent 40%),linear-gradient(120deg,#202020,#151515);position:relative;overflow:hidden}.hero:after{content:'🏐';position:absolute;right:7%;top:25px;font-size:100px;opacity:.10;transform:rotate(-18deg)}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--gold)}h1{font:800 clamp(42px,7vw,68px)/.94 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:13px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#c1bbb2;max-width:440px;font-size:13px;line-height:1.7;margin:16px 0 22px}
+button{font:700 11px 'DM Sans';letter-spacing:1px;cursor:pointer}.primary{border:0;background:var(--gold);color:#17120c;padding:14px 20px;border-radius:7px;box-shadow:0 5px 18px #0004}.primary:active{transform:translateY(1px)}.outline{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:11px 14px;border-radius:7px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 34px}.stat-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.stat-card span{display:block;color:var(--muted);font-size:9px;letter-spacing:1.4px;font-weight:700}.stat-card strong{display:block;font:700 34px 'Barlow Condensed';color:var(--sand);margin:5px 0 0}.stat-card small{font-size:10px;color:#888}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 13px}.section-head h2,.dialog-head h2{font:700 27px 'Barlow Condensed';margin:4px 0 0;text-transform:uppercase}.athlete-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.athlete-card,.session-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px}.athlete-card strong{display:block;font-size:13px}.athlete-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.stars{color:var(--gold);font-size:12px;letter-spacing:2px;margin-top:8px}.empty-state{grid-column:1/-1;border:1px dashed #49433a;border-radius:10px;text-align:center;padding:25px;color:#b8b0a4}.empty-state span{font-size:25px}.empty-state strong{display:block;margin:8px 0 4px;color:var(--sand);font-size:13px}.empty-state p,.muted{font-size:11px;color:#999}.history-head{margin-top:32px}.session-preview{display:grid;gap:8px}.session-card{display:flex;justify-content:space-between;align-items:center}.session-card strong{font-size:12px}.session-card small{color:#999;font-size:10px}
+.bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#171717;border-top:1px solid #333;display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:clamp(10px,5vw,55px)}.nav-item{background:none;border:0;color:#888;font-size:9px;letter-spacing:.3px;display:grid;gap:3px;justify-items:center;min-width:48px}.nav-item span{font-size:18px}.nav-item.active{color:var(--gold)}
+dialog{background:#1c1c1c;color:white;border:1px solid #51402b;border-radius:14px;width:min(92vw,470px);padding:22px;box-shadow:0 20px 80px #000b}dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}.dialog-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:20px}.close{background:none;border:0;color:#aaa;font-size:27px;line-height:1}.dialog-head h2{font-size:25px}label{display:block;font-size:10px;color:#d2c9bd;font-weight:700;letter-spacing:.5px;margin:13px 0}input,select{display:block;width:100%;margin-top:7px;background:#111;border:1px solid #45413b;border-radius:7px;padding:12px;color:white;font:13px 'DM Sans';outline:none}input:focus,select:focus{border-color:var(--gold)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:10px;color:#9c958a;line-height:1.6}.full{width:100%;margin-top:14px}#toast{position:fixed;bottom:88px;left:50%;transform:translate(-50%,15px);background:var(--sand);color:#17120c;padding:11px 16px;border-radius:8px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:10}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:620px){main{padding:18px 15px}.hero{padding:29px 21px}.hero:after{right:-5px;top:32px;font-size:72px}.stats-grid{gap:7px}.stat-card{padding:12px 10px}.stat-card strong{font-size:29px}.athlete-preview{grid-template-columns:repeat(2,1fr)}.section-head h2{font-size:25px}.outline{font-size:9px;padding:10px}.topbar{padding:0 16px}.form-row{gap:6px}}
+
+.toolbar{display:flex;gap:8px;margin:0 0 12px}.toolbar input{margin:0;flex:1}.toolbar select{width:125px;margin:0}
+.athlete-card{position:relative}.athlete-actions{display:flex;gap:7px;margin-top:10px}.athlete-actions button{flex:1;padding:8px 5px;border-radius:6px;background:#111;border:1px solid #494238;color:#d8c7ae;font-size:9px}.athlete-actions button.delete{color:#e59b91;border-color:#633b35}
+.participant-head{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--sand);font-size:12px}.participant-head span{color:var(--gold);font-size:10px}.participant-tools{display:flex;gap:8px;margin:9px 0}.participant-tools .outline{padding:8px 10px;font-size:9px}.participant-list{max-height:210px;overflow:auto;border:1px solid #39342d;border-radius:8px;padding:5px 10px;background:#141414}.participant-option{display:flex;align-items:center;gap:9px;margin:0;padding:9px 2px;border-bottom:1px solid #292929;font-size:11px;letter-spacing:0}.participant-option:last-child{border-bottom:0}.participant-option input{width:17px;height:17px;margin:0;accent-color:var(--gold)}.participant-option small{margin-left:auto;color:#999;font-size:9px}.capacity-note{margin-top:10px;border-radius:7px;padding:10px;background:#29251f;color:#d8c7ae;font-size:10px;line-height:1.6}.capacity-note.warning{background:#38251f;color:#f0b4a4}.capacity-note.good{background:#1e3024;color:#b7dfbd}
+
+/* Prévia do sorteio inteligente */
+.draw-dialog{width:min(94vw,720px);max-height:88vh;overflow-y:auto}
+.draw-intro{font-size:11px;color:#aaa;line-height:1.6;margin:-8px 0 14px}
+.draw-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.draw-metric{background:#141414;border:1px solid #39342d;border-radius:8px;padding:10px}
+.draw-metric span{display:block;color:#999;font-size:8px;letter-spacing:.8px}
+.draw-metric strong{display:block;color:var(--sand);font:700 20px 'Barlow Condensed';margin-top:4px}
+.draw-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.draw-team{background:#141414;border:1px solid #494238;border-radius:9px;padding:12px;min-width:0}
+.draw-team h3{margin:0 0 8px;color:var(--gold);font:700 18px 'Barlow Condensed';text-transform:uppercase}
+.draw-player{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #292929;font-size:11px}
+.draw-player:last-child{border-bottom:0}
+.draw-player small{color:#aaa;white-space:nowrap;font-size:9px}
+.team-stats{color:#bcb4a8;font-size:9px;line-height:1.7;margin-top:9px;padding-top:8px;border-top:1px solid #302c26}
+.team-empty{color:#888;font-size:10px;padding:10px 0}
+.swap-panel{border:1px solid #494238;border-radius:9px;padding:12px;margin-top:14px}
+.swap-panel h3{font:700 15px 'Barlow Condensed';color:var(--gold);margin:0}
+.swap-panel p{font-size:10px;color:#999;margin:5px 0}
+.swap-panel label{margin:8px 0}
+.swap-feedback{font-size:10px;color:#d8c7ae;line-height:1.5;margin-top:8px}
+.draw-actions{display:flex;gap:8px;margin-top:14px}
+.draw-actions button{flex:1}
+.draw-actions .outline{padding:12px 8px}
+@media(max-width:520px){.draw-teams{grid-template-columns:1fr}.draw-summary{grid-template-columns:repeat(2,1fr)}.draw-actions{flex-direction:column}.draw-actions button{width:100%}}
+
+.draw-warnings:empty{display:none}.draw-warnings{background:#30251c;border:1px solid #6b4b2d;color:#e8c49a;border-radius:8px;padding:10px;margin:8px 0 12px;font-size:10px;line-height:1.6}.draw-warnings strong{color:var(--sand)}
+
+/* Acesso aos rachões já salvos */
+.session-open{width:100%;text-align:left;color:var(--white);font-family:inherit;cursor:pointer;appearance:none}
+.session-open:hover,.session-open:focus-visible{border-color:var(--gold);outline:none}
+.session-card-copy{display:block;min-width:0;flex:1}
+.session-card-copy strong,.session-card-copy small{display:block}
+.session-card-copy small{line-height:1.6;margin-top:4px}
+.session-open-hint{color:var(--gold)!important;font-size:8px!important;letter-spacing:.8px;font-weight:800}
+.session-detail-dialog{width:min(94vw,720px)}
+
+
+/* Etapa 4 — rodízio e placar */
+.match-dialog{width:min(94vw,760px)}
+.match-meta{display:flex;justify-content:space-between;align-items:center;color:var(--sand);font-size:10px;margin:-7px 0 12px}
+.match-meta strong{color:var(--gold);letter-spacing:1px}
+.match-scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.match-team{background:#141414;border:1px solid #494238;border-radius:12px;padding:13px;text-align:center;min-width:0}
+.match-team.serving{border-color:var(--gold);box-shadow:inset 0 0 0 1px #c28a4244}
+.match-team-name{color:var(--gold);font:700 19px 'Barlow Condensed';text-transform:uppercase}
+.match-roster{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:8px 0;min-height:22px}
+.match-roster span{font-size:9px;color:#c7beb2;background:#25221e;border-radius:20px;padding:4px 7px}
+.match-score{display:block;font:700 clamp(54px,12vw,82px)/1 'Barlow Condensed';color:var(--sand);margin:10px 0}
+.point-button{width:100%;padding:13px 8px}
+.match-serve{background:#29251f;border-radius:8px;padding:11px;margin-top:10px;text-align:center;color:#d8c7ae;font-size:11px}
+.match-serve strong{color:var(--gold)}
+.match-actions{margin-top:9px}
+.match-actions button:disabled{opacity:.45;cursor:not-allowed}
+.rotation-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.rotation-panel{background:#141414;border:1px solid #39342d;border-radius:9px;padding:11px;min-width:0}
+.rotation-panel h3{font:700 14px 'Barlow Condensed';color:var(--gold);margin:0 0 8px}
+.rotation-row{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid #292929;font-size:10px}
+.rotation-row:last-child{border-bottom:0}
+.rotation-row strong{color:var(--sand)}
+.rotation-row small{margin-left:auto;color:#999;font-size:9px;text-align:right}
+.queue-position{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#30291f;color:var(--gold);font-weight:800}
+.resting-row{opacity:.8}
+.match-streaks,.match-rule-note{font-size:9px;line-height:1.6;color:#bdb4a8;margin:10px 2px 0}
+.match-rule-note{color:#d9bd92;background:#30251c;border-radius:7px;padding:9px}
+@media(max-width:520px){.rotation-panels{grid-template-columns:1fr}.match-team{padding:10px}.match-roster span{font-size:8px}}
+
+
+/* Confirmação do resultado antes de iniciar a próxima partida */
+.match-result-card{margin-top:13px;padding:16px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(145deg,#292117,#171614);text-align:center}
+.match-result-card[hidden]{display:none}
+.result-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;color:var(--gold)}
+.match-result-card h3{margin:6px 0;color:var(--sand);font:700 30px 'Barlow Condensed';text-transform:uppercase}
+.result-final-score{font-size:11px;color:#c9c0b4}
+.result-final-score strong{font-size:18px;color:var(--white);margin-left:5px}
+.next-match-heading{margin-top:15px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.5px}
+.next-match-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:8px;padding:12px;background:#111;border:1px solid #40382d;border-radius:8px}
+.next-match-teams strong{color:var(--sand);font:700 19px 'Barlow Condensed';text-transform:uppercase}
+.next-match-teams span{color:var(--gold);font-weight:800}
+.next-match-note{margin:9px 0 0;color:#c9bda9;font-size:10px;line-height:1.5}
+.next-match-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.next-match-actions .full{margin-top:0}
+[data-add-point]:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:520px){.next-match-actions{grid-template-columns:1fr}.match-result-card{padding:12px}}
